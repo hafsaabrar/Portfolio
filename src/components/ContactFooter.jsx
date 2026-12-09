@@ -1,9 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { Mail, Copy, Check } from "lucide-react";
 
-const ContactFooter = ({ name, socials }) => {
+const ContactFooter = ({ name, email, socials }) => {
+  const [copied, setCopied] = useState(false);
   const socialList = Array.isArray(socials) ? socials : [];
+  const activeEmail = email || "hafsaabrar58@gmail.com";
+
+  const handleCopyEmail = () => {
+    if (navigator?.clipboard) {
+      navigator.clipboard.writeText(activeEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   return (
     <footer id="contact" className="footer">
@@ -14,7 +24,7 @@ const ContactFooter = ({ name, socials }) => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="section-tag">Connect</span>
+          <span className="section-tag">Get In Touch</span>
           <h2 className="section-title" style={{ marginBottom: "14px" }}>
             Let’s Build Something Together
           </h2>
@@ -25,12 +35,39 @@ const ContactFooter = ({ name, socials }) => {
               margin: "0 auto 28px",
             }}
           >
-            Check out my front-end projects or connect with me on GitHub and LinkedIn.
+            Have a front-end project in mind or want to collaborate? Reach out
+            directly via email or connect on GitHub and LinkedIn.
           </p>
 
-          <a href="#projects" className="btn-primary">
-            Explore Projects <ArrowUpRight size={18} />
-          </a>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "12px",
+              flexWrap: "wrap",
+              marginBottom: "22px",
+            }}
+          >
+            <a href={`mailto:${activeEmail}`} className="btn-primary">
+              <Mail size={18} /> {activeEmail}
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="social-pill"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                cursor: "pointer",
+              }}
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied" : "Copy Email"}
+            </button>
+          </div>
 
           <div className="social-row" style={{ justifyContent: "center" }}>
             {socialList.map((social, idx) => (

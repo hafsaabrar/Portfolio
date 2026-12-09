@@ -2,8 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Code2, Layers, Smartphone } from "lucide-react";
 
-const Services = ({ services }) => {
-  const icons = [<Code2 size={24} />, <Layers size={24} />, <Smartphone size={24} />];
+const Services = ({ services = [] }) => {
+  const serviceList = Array.isArray(services) ? services : [];
+  const icons = [
+    <Code2 size={24} />,
+    <Layers size={24} />,
+    <Smartphone size={24} />,
+  ];
 
   return (
     <section id="services" className="section">
@@ -20,9 +25,9 @@ const Services = ({ services }) => {
         </motion.div>
 
         <div className="services-grid">
-          {services.map((service, index) => (
+          {serviceList.map((service, index) => (
             <motion.div
-              key={service.id}
+              key={service.id || service.title || index}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

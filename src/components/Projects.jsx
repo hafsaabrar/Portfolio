@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, GitBranch } from "lucide-react";
 
 const Projects = ({ projects = [] }) => {
   const projectList = Array.isArray(projects) ? projects : [];
@@ -28,6 +28,7 @@ const Projects = ({ projects = [] }) => {
               : [];
 
             const liveLink = project?.url || project?.liveUrl || "#";
+            const repoLink = project?.githubUrl || "";
 
             return (
               <motion.article
@@ -45,6 +46,12 @@ const Projects = ({ projects = [] }) => {
                       src={project.imageSrc}
                       alt={project.title || "Project preview"}
                       loading="lazy"
+                      className={`project-img project-img--${index}${
+                        project?.id ? ` project-img--${project.id}` : ""
+                      }`}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                     />
                   </div>
                 )}
@@ -61,16 +68,38 @@ const Projects = ({ projects = [] }) => {
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-desc">{project.description}</p>
 
-                  {liveLink !== "#" && (
-                    <a
-                      href={liveLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-link"
-                    >
-                      Live Demo <ExternalLink size={16} />
-                    </a>
-                  )}
+                  <div
+                    className="project-links"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "18px",
+                      flexWrap: "wrap",
+                      marginTop: "auto",
+                    }}
+                  >
+                    {liveLink !== "#" && (
+                      <a
+                        href={liveLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link"
+                      >
+                        Live Demo <ExternalLink size={16} />
+                      </a>
+                    )}
+
+                    {repoLink && (
+                      <a
+                        href={repoLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link"
+                      >
+                        GitHub <GitBranch size={16} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             );

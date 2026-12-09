@@ -1,5 +1,6 @@
 export const portfolioData = {
   name: "Hafsa Abrar",
+  email: "hafsaabrar58@gmail.com",
   darkModeDefault: false,
   headerTaglineOne: "Building Responsive",
   headerTaglineTwo: "Web Apps &",
@@ -13,8 +14,9 @@ export const portfolioData = {
     tagline:
       "Crafting clean, responsive web applications and intuitive user interfaces with React and modern CSS.",
     location: "Pakistan",
+    email: "hafsaabrar58@gmail.com",
     github: "https://github.com/hafsaabrar",
-    linkedin: "https://www.linkedin.com/in/hafsa-abrar",
+    linkedin: "https://www.linkedin.com/in/hafsa-abrar-9277b932a",
   },
 
   aboutpara:
@@ -117,22 +119,24 @@ export const portfolioData = {
     "Responsive UI",
   ],
 
-  projects: [
+ projects: [
     {
       id: "nur-al-khatt-web",
       title: "Nur Al Khatt Web App",
       category: "Web App",
+      imageSrc: "/projects/image1.png",
       description:
         "Responsive web app for Nur Al Khatt with clean layout, navigation, and structured sections built for desktop and mobile screens.",
       tech: ["React", "JavaScript", "CSS3"],
       liveUrl: "https://nuralkhatt.hafsaabrar56-a5e.workers.dev/",
-      githubUrl: "https://github.com/hafsaabrar",
+      githubUrl: "https://github.com/hafsaabrar/nuralkhatt.git",
       featured: true,
     },
     {
       id: "expense-tracker",
       title: "Expense Tracker",
       category: "React App",
+      imageSrc: "/projects/image2.png",
       description:
         "Responsive personal finance and expense tracker with light/dark mode, currency switcher (PKR, USD, AED), category filtering, and localStorage persistence.",
       tech: ["React", "React Router", "CSS3", "localStorage"],
@@ -144,10 +148,11 @@ export const portfolioData = {
       id: "movie-search-app",
       title: "Movie Search App",
       category: "React + API",
+      imageSrc: "/projects/image3.png",
       description:
         "Responsive movie search web application built with React to browse movies, view details, and explore results smoothly.",
       tech: ["React", "JavaScript", "CSS3", "Movie API"],
-      liveUrl: "https://movie-search-app-two-xi.vercel.app",
+      liveUrl: "https://movie-search-hafsa.vercel.app",
       githubUrl: "https://github.com/hafsaabrar/Movie-Search",
       featured: true,
     },
@@ -155,6 +160,7 @@ export const portfolioData = {
       id: "notes-app",
       title: "Notes App",
       category: "React App",
+      imageSrc: "/projects/image4.png",
       description:
         "Clean, responsive notes application built with React to create, manage, and organize notes with persistent storage.",
       tech: ["React", "JavaScript", "CSS3", "localStorage"],
@@ -166,6 +172,7 @@ export const portfolioData = {
       id: "todo-app",
       title: "React Todo App",
       category: "React App",
+      imageSrc: "/projects/image5.png",
       description:
         "Interactive task and to-do management application featuring a responsive interface and smooth user workflow.",
       tech: ["React", "JavaScript", "CSS3"],
@@ -177,11 +184,12 @@ export const portfolioData = {
       id: "weather-app",
       title: "Weather App",
       category: "React + API",
+      imageSrc: "/projects/image6.png",
       description:
         "Mobile-first weather and 5-day forecast app powered by OpenWeatherMap API with dark mode, city search, and saved favorite cities.",
       tech: ["React", "OpenWeatherMap API", "CSS3"],
       liveUrl: "https://weather-hub-hafsa.vercel.app",
-      githubUrl: "https://github.com/hafsaabrar/Weather-App",
+      githubUrl: "https://github.com/hafsaabrar/weather-hub.git",
       featured: true,
     },
   ],

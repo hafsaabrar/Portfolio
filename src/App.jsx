@@ -6,7 +6,6 @@ import Projects from "./components/Projects";
 import Services from "./components/Services";
 import About from "./components/About";
 import ResumeModal from "./components/ResumeModal";
-import ContactModal from "./components/ContactModal";
 import ContactFooter from "./components/ContactFooter";
 
 function App() {
@@ -14,7 +13,6 @@ function App() {
     Boolean(portfolioData.darkModeDefault)
   );
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isContactOpen, setIsContactOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -33,9 +31,11 @@ function App() {
       (typeof s?.link === "string" && s.link.startsWith("mailto:"))
   );
 
-  const contactEmail = emailSocial?.link
-    ? emailSocial.link.replace(/^mailto:/i, "")
-    : "hafsaabrar58@gmail.com";
+  const contactEmail =
+    portfolioData.email ||
+    (emailSocial?.link
+      ? emailSocial.link.replace(/^mailto:/i, "")
+      : "hafsaabrar58@gmail.com");
 
   return (
     <>
@@ -61,8 +61,8 @@ function App() {
 
       <ContactFooter
         name={portfolioData.name}
+        email={contactEmail}
         socials={socialsList}
-        onOpenContact={() => setIsContactOpen(true)}
       />
 
       <ResumeModal
@@ -70,12 +70,6 @@ function App() {
         onClose={() => setIsResumeOpen(false)}
         name={portfolioData.name}
         resume={portfolioData.resume}
-      />
-
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        email={contactEmail}
       />
     </>
   );
