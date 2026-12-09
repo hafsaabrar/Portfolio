@@ -5,7 +5,7 @@ import { Mail, Copy, Check } from "lucide-react";
 const ContactFooter = ({ name, email, socials }) => {
   const [copied, setCopied] = useState(false);
   const socialList = Array.isArray(socials) ? socials : [];
-  const activeEmail = email || "hafsaabrar58@gmail.com";
+  const activeEmail = email || "hafsaabrar56@gmail.com";
 
   const handleCopyEmail = () => {
     if (navigator?.clipboard) {
