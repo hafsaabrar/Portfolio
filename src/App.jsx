@@ -35,7 +35,7 @@ function App() {
     portfolioData.email ||
     (emailSocial?.link
       ? emailSocial.link.replace(/^mailto:/i, "")
-      : "hafsaabrar58@gmail.com");
+      : "hafsaabrar56@gmail.com");
 
   return (
     <>

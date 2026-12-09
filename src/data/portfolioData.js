@@ -1,6 +1,6 @@
 export const portfolioData = {
   name: "Hafsa Abrar",
-  email: "hafsaabrar58@gmail.com",
+  email: "hafsaabrar56@gmail.com",
   darkModeDefault: false,
   headerTaglineOne: "Building Responsive",
   headerTaglineTwo: "Web Apps &",
@@ -14,7 +14,7 @@ export const portfolioData = {
     tagline:
       "Crafting clean, responsive web applications and intuitive user interfaces with React and modern CSS.",
     location: "Pakistan",
-    email: "hafsaabrar58@gmail.com",
+    email: "hafsaabrar56@gmail.com",
     github: "https://github.com/hafsaabrar",
     linkedin: "https://www.linkedin.com/in/hafsa-abrar-9277b932a",
   },
